@@ -63,11 +63,10 @@ void main() {
   });
 
   group('Response', () {
-    late Payload payload;
+    const payload = Payload(message: 'Original');
     late Response<Payload> response;
 
     setUp(() {
-      payload = PayloadFixture.factory.makeSingle();
       response = ResponseFixture.factory<Payload>()
           .redefine(ResponseFixture.factory<Payload>().body(payload))
           .makeSingle();
@@ -127,9 +126,7 @@ void main() {
         response,
         isNot(
           equals(
-            response.copyWith<Payload>(
-              body: PayloadFixture.factory.makeSingle(),
-            ),
+            response.copyWith<Payload>(body: const Payload(message: 'Updated')),
           ),
         ),
       ),
