@@ -551,6 +551,17 @@ void main() {
   });
 
   group('mapToQuery maps with repeat (default)', () {
+    test('escapes literal dots and keeps nested path separators', () {
+      final query = mapToQuery({
+        'foo': {
+          'list': ['a', 'b'],
+          'literal.dot': 'x',
+        },
+      });
+
+      expect(query, 'foo.list=a&foo.list=b&foo.literal%2Edot=x');
+    });
+
     <Map<String, dynamic>, String>{
       {
         'foo': {'bar': 'baz'},
@@ -584,7 +595,7 @@ void main() {
           'tab': '\t',
           'list': ['a', 123, false],
         },
-      }: 'foo.bar=baz&foo.int=123&foo.double=456.789&foo.zero=0&foo.negInt=-123&foo.negDouble=-456.789&foo.space=%20&foo.tab=%09&foo%2Elist=a&foo%2Elist=123&foo%2Elist=false',
+      }: 'foo.bar=baz&foo.int=123&foo.double=456.789&foo.zero=0&foo.negInt=-123&foo.negDouble=-456.789&foo.space=%20&foo.tab=%09&foo.list=a&foo.list=123&foo.list=false',
       {
         'foo': {'bar': 'baz'},
         'etc': 'xyz',
@@ -603,7 +614,7 @@ void main() {
             },
           },
         },
-      }: 'foo.bar=baz&foo.zap=abc&foo%2Eetc.abc=def&foo%2Eetc.ghi=jkl&foo%2Eetc%2Emno.opq=rst&foo%2Eetc%2Emno.uvw=xyz&foo%2Eetc%2Emno%2Eaab=bbc&foo%2Eetc%2Emno%2Eaab=ccd&foo%2Eetc%2Emno%2Eaab=eef',
+      }: 'foo.bar=baz&foo.zap=abc&foo.etc.abc=def&foo.etc.ghi=jkl&foo.etc.mno.opq=rst&foo.etc.mno.uvw=xyz&foo.etc.mno.aab=bbc&foo.etc.mno.aab=ccd&foo.etc.mno.aab=eef',
       {
         'filters': {
           r'$or': [
@@ -618,7 +629,7 @@ void main() {
             'name': {r'$eq': 'John doe'},
           },
         },
-      }: r'filters%2E$or%2Edate.$eq=2020-01-01&filters%2E$or%2Edate.$eq=2020-01-02&filters%2Eauthor%2Ename.$eq=John%20doe',
+      }: r'filters.$or.date.$eq=2020-01-01&filters.$or.date.$eq=2020-01-02&filters.author.name.$eq=John%20doe',
     }.forEach((map, query) {
       test(
         '$map -> $query',
@@ -666,7 +677,7 @@ void main() {
           'tab': '\t',
           'list': ['a', 123, false],
         },
-      }: 'foo.bar=baz&foo.int=123&foo.double=456.789&foo.zero=0&foo.negInt=-123&foo.negDouble=-456.789&foo.emptyString=&foo.nullValue=&foo.space=%20&foo.tab=%09&foo%2Elist=a&foo%2Elist=123&foo%2Elist=false',
+      }: 'foo.bar=baz&foo.int=123&foo.double=456.789&foo.zero=0&foo.negInt=-123&foo.negDouble=-456.789&foo.emptyString=&foo.nullValue=&foo.space=%20&foo.tab=%09&foo.list=a&foo.list=123&foo.list=false',
       {
         'foo': {'bar': 'baz'},
         'etc': 'xyz',
@@ -685,7 +696,7 @@ void main() {
             },
           },
         },
-      }: 'foo.bar=baz&foo.zap=abc&foo%2Eetc.abc=def&foo%2Eetc.ghi=jkl&foo%2Eetc%2Emno.opq=rst&foo%2Eetc%2Emno.uvw=xyz&foo%2Eetc%2Emno%2Eaab=bbc&foo%2Eetc%2Emno%2Eaab=ccd&foo%2Eetc%2Emno%2Eaab=eef',
+      }: 'foo.bar=baz&foo.zap=abc&foo.etc.abc=def&foo.etc.ghi=jkl&foo.etc.mno.opq=rst&foo.etc.mno.uvw=xyz&foo.etc.mno.aab=bbc&foo.etc.mno.aab=ccd&foo.etc.mno.aab=eef',
       {
         'filters': {
           r'$or': [
@@ -700,7 +711,7 @@ void main() {
             'name': {r'$eq': 'John doe'},
           },
         },
-      }: r'filters%2E$or%2Edate.$eq=2020-01-01&filters%2E$or%2Edate.$eq=2020-01-02&filters%2Eauthor%2Ename.$eq=John%20doe',
+      }: r'filters.$or.date.$eq=2020-01-01&filters.$or.date.$eq=2020-01-02&filters.author.name.$eq=John%20doe',
     }.forEach((map, query) {
       test(
         '$map -> $query',
@@ -1244,14 +1255,14 @@ void main() {
               'name': {r'$eq': 'Kai doe'},
             },
           },
-        }: r'filters%2E$or%2Edate.$eq=2020-01-01&filters%2E$or%2Edate.$eq=2020-01-02&filters%2Eauthor%2Ename.$eq=Kai%20doe',
+        }: r'filters.$or.date.$eq=2020-01-01&filters.$or.date.$eq=2020-01-02&filters.author.name.$eq=Kai%20doe',
         {
           'filters': {
             'id': {
               r'$in': [3, 6, 8],
             },
           },
-        }: r'filters%2Eid%2E$in=3&filters%2Eid%2E$in=6&filters%2Eid%2E$in=8',
+        }: r'filters.id.$in=3&filters.id.$in=6&filters.id.$in=8',
       }.forEach((map, query) {
         test(
           '$map -> $query',
@@ -1403,14 +1414,14 @@ void main() {
               'name': {r'$eq': 'Kai doe'},
             },
           },
-        }: r'filters%2E$or%2Edate.$eq=2020-01-01&filters%2E$or=&filters%2E$or%2Edate.$eq=2020-01-02&filters%2Eauthor%2Ename.$eq=Kai%20doe',
+        }: r'filters.$or.date.$eq=2020-01-01&filters.$or=&filters.$or.date.$eq=2020-01-02&filters.author.name.$eq=Kai%20doe',
         {
           'filters': {
             'id': {
               r'$in': [3, null, 8],
             },
           },
-        }: r'filters%2Eid%2E$in=3&filters%2Eid%2E$in=&filters%2Eid%2E$in=8',
+        }: r'filters.id.$in=3&filters.id.$in=&filters.id.$in=8',
       }.forEach((map, query) {
         test(
           '$map -> $query',
