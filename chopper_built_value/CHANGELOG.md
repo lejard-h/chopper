@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4.1
+
+- Bump `chopper` dependency to `^8.7.2`.
+
 ## 3.4.0
 
 - Convert serializer-backed query parameters with `BuiltValueConverter` ([#712](https://github.com/lejard-h/chopper/pull/712))
