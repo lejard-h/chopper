@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.7.2
+
+- Bump internal `chopper` dependency to `^8.7.2`.
+- Add support for `build` 5.0.0.
+
 ## 8.7.1
 
 - Fix method timeout generation with newer Dart SDKs ([#729](https://github.com/lejard-h/chopper/pull/729))
