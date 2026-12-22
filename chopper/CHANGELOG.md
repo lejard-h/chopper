@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.7.2
+
+- Bump `qs_dart` to `^2.0.1`.
+- Improve query parameter serialization by escaping literal dots as `%2E` while preserving nested path separators.
+- Update query parameter serialization tests.
+- Fix flaky equality tests by using deterministic payloads.
+
 ## 8.7.1
 
 - Fix method timeout generation with newer Dart SDKs ([#729](https://github.com/lejard-h/chopper/pull/729))
