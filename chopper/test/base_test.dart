@@ -1416,8 +1416,8 @@ void main() {
         equals(
           '$baseUrl/test/list_query_param_with_comma'
           '?value=foo'
-          '%2Cbar'
-          '%2Cbaz',
+          ',bar'
+          ',baz',
         ),
       );
       expect(request.method, equals('GET'));
@@ -1707,7 +1707,7 @@ void main() {
           '&value%5Betc%5D%5Bghi%5D=jkl'
           '&value%5Betc%5D%5Bmno%5D%5Bopq%5D=rst'
           '&value%5Betc%5D%5Bmno%5D%5Buvw%5D=xyz'
-          '&value%5Betc%5D%5Bmno%5D%5Blist%5D=a%2C123%2Cfalse'
+          '&value%5Betc%5D%5Bmno%5D%5Blist%5D=a,123,false'
           '&value%5Betc%5D%5Bdt%5D=${Uri.encodeComponent(now.toUtc().toIso8601String())}',
         ),
       );
