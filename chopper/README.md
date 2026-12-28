@@ -10,6 +10,10 @@ Chopper is an http client generator for Dart and Flutter using source_gen and in
 
 [**Documentation**](https://hadrien-lejard.gitbook.io/chopper)
 
+Upgrading from Chopper 8? Update the runtime and generator together, migrate
+deprecated annotations and check comma-separated queries before regenerating
+services. See the [Chopper 9 migration guide](https://github.com/lejard-h/chopper/blob/master/getting-started.md#upgrading-from-chopper-8).
+
 ## Adding Chopper to your project
 
 For a Dart package, run:

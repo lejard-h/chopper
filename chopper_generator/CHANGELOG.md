@@ -1,5 +1,11 @@
 # Changelog
 
+## 9.0.0
+
+- **Breaking** — require `chopper: ^9.0.0`. Replace title-case HTTP annotations such as `@Get()` with `@GET()` and migrate `useBrackets` to `listFormat` before regenerating services ([#741](https://github.com/lejard-h/chopper/pull/741)).
+- Generated requests now use only `listFormat` for list encoding. The runtime sends literal comma separators for `ListFormat.comma`.
+- Support `built_collection` 5.1.1 through 6.x ([#737](https://github.com/lejard-h/chopper/pull/737)).
+
 ## 8.7.2
 
 - Bump internal `chopper` dependency to `^8.7.2`.
