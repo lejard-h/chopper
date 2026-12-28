@@ -175,7 +175,7 @@ final class ChopperGenerator
     String baseUrl,
     TopLevelVariableElement? baseUrlVariableElement,
   ) {
-    // Extract and validate the HTTP method annotation (@Get/@Post/@Put/@Patch/@Delete/...).
+    // Extract and validate the HTTP method annotation (@GET/@QUERY/@POST/@PUT/...).
     final ConstantReader method = switch (_getMethodAnnotation(m)) {
       final ConstantReader reader? => reader,
       null => throw InvalidGenerationSourceError(
@@ -498,8 +498,6 @@ final class ChopperGenerator
 
       final chopper.DateFormat? dateFormat = Utils.getDateFormat(method);
 
-      final bool? useBrackets = Utils.getUseBrackets(method);
-
       final bool? includeNullQueryVars = Utils.getIncludeNullQueryVars(method);
 
       final Duration? timeout = Utils.getTimeout(method);
@@ -591,8 +589,6 @@ final class ChopperGenerator
                 hasParts: hasParts,
                 tagRefer: hasTag ? refer(tag.keys.first) : null,
                 listFormat: listFormat,
-                // ignore: deprecated_member_use_from_same_package
-                useBrackets: useBrackets,
                 dateFormat: dateFormat,
                 includeNullQueryVars: includeNullQueryVars,
                 abortTriggerExpr: abortTriggerExpr,
@@ -941,18 +937,16 @@ final class ChopperGenerator
     bool? inSdk,
   }) => TypeChecker.typeNamed(type, inPackage: inPackage, inSdk: inSdk);
 
-  /// Scans supported HTTP method annotations (@Get/@Post/...) and returns the first match.
+  /// Returns the first HTTP method annotation on [method], if any.
+  ///
+  /// Every verb annotation (`@GET`, `@QUERY`, `@POST`, ...) extends
+  /// [chopper.Method], so checking for the base type covers all of them.
   static ConstantReader? _getMethodAnnotation(MethodElement method) {
-    for (final Type type in _methodsAnnotations) {
-      final DartObject? annotation = _typeChecker(
-        type,
-      ).firstAnnotationOf(method, throwOnUnresolved: false);
-      if (annotation != null) {
-        return ConstantReader(annotation);
-      }
-    }
+    final DartObject? annotation = _typeChecker(
+      chopper.Method,
+    ).firstAnnotationOf(method, throwOnUnresolved: false);
 
-    return null;
+    return annotation != null ? ConstantReader(annotation) : null;
   }
 
   /// Returns the `@FactoryConverter` annotation if present on the method.
@@ -969,18 +963,6 @@ final class ChopperGenerator
   static bool _hasAnnotation(MethodElement method, Type type) =>
       _typeChecker(type).firstAnnotationOf(method, throwOnUnresolved: false) !=
       null;
-
-  /// Supported HTTP method annotations in priority order.
-  static const List<Type> _methodsAnnotations = [
-    chopper.Get,
-    chopper.Post,
-    chopper.Delete,
-    chopper.Put,
-    chopper.Patch,
-    chopper.Method,
-    chopper.Head,
-    chopper.Options,
-  ];
 
   /// Returns the first type argument if `type` is a generic interface; otherwise null.
   static DartType? _genericOf(DartType? type) =>
@@ -1123,7 +1105,6 @@ final class ChopperGenerator
     bool useQueries = false,
     bool useHeaders = false,
     chopper.ListFormat? listFormat,
-    @Deprecated('Use listFormat instead') bool? useBrackets,
     chopper.DateFormat? dateFormat,
     bool? includeNullQueryVars,
     Expression? abortTriggerExpr,
@@ -1145,7 +1126,6 @@ final class ChopperGenerator
       'tag': ?tagRefer,
       if (listFormat != null)
         'listFormat': refer('ListFormat').type.property(listFormat.name),
-      if (useBrackets != null) 'useBrackets': literalBool(useBrackets),
       if (dateFormat != null)
         'dateFormat': refer('DateFormat').type.property(dateFormat.name),
       if (includeNullQueryVars != null)

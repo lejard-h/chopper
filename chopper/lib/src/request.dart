@@ -22,8 +22,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
   final List<PartValue> parts;
   final ListFormat? listFormat;
   final DateFormat? dateFormat;
-  @Deprecated('Use listFormat instead')
-  final bool? useBrackets;
   final bool? includeNullQueryVars;
   @override
   final Future<void>? abortTrigger;
@@ -40,7 +38,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
     this.parts = const [],
     this.tag,
     this.listFormat,
-    @Deprecated('Use listFormat instead') this.useBrackets,
     this.dateFormat,
     this.includeNullQueryVars,
     this.abortTrigger,
@@ -58,8 +55,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
            uri,
            {...uri.queryParametersAll, ...?parameters},
            listFormat: listFormat,
-           // ignore: deprecated_member_use_from_same_package
-           useBrackets: useBrackets,
            dateFormat: dateFormat,
            includeNullQueryVars: includeNullQueryVars,
          ),
@@ -78,7 +73,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
     bool? multipart,
     List<PartValue>? parts,
     ListFormat? listFormat,
-    @Deprecated('Use listFormat instead') bool? useBrackets,
     DateFormat? dateFormat,
     bool? includeNullQueryVars,
     Object? tag,
@@ -93,8 +87,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
     multipart: multipart ?? this.multipart,
     parts: parts ?? this.parts,
     listFormat: listFormat ?? this.listFormat,
-    // ignore: deprecated_member_use_from_same_package
-    useBrackets: useBrackets ?? this.useBrackets,
     dateFormat: dateFormat ?? this.dateFormat,
     includeNullQueryVars: includeNullQueryVars ?? this.includeNullQueryVars,
     tag: tag ?? this.tag,
@@ -110,7 +102,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
     Uri url,
     Map<String, dynamic> parameters, {
     ListFormat? listFormat,
-    @Deprecated('Use listFormat instead') bool? useBrackets,
     DateFormat? dateFormat,
     bool? includeNullQueryVars,
   }) {
@@ -131,8 +122,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
     final String query = mapToQuery(
       allParameters,
       listFormat: listFormat,
-      // ignore: deprecated_member_use_from_same_package
-      useBrackets: useBrackets,
       dateSerializer: dateFormat,
       includeNullQueryVars: includeNullQueryVars,
     );
@@ -276,8 +265,6 @@ base class Request extends http.BaseRequest with http.Abortable, Equatable {
     multipart,
     parts,
     listFormat,
-    // ignore: deprecated_member_use_from_same_package
-    useBrackets,
     dateFormat,
     includeNullQueryVars,
     abortTrigger,

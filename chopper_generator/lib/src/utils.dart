@@ -9,7 +9,7 @@ import 'package:code_builder/code_builder.dart';
 import 'package:collection/collection.dart';
 import 'package:source_gen/source_gen.dart';
 
-/// A collection of static helpers for reading `@Get/@Post/...` options,
+/// A collection of static helpers for reading `@GET/@POST/...` options,
 /// converting enum annotations to runtime values, and constructing typed
 /// parameters for the generated client methods.
 final class Utils {
@@ -48,10 +48,6 @@ final class Utils {
                 .getField('_name')
                 ?.toStringValue(),
       );
-
-  /// If set, overrides global `useBrackets` when serializing arrays in query strings.
-  static bool? getUseBrackets(ConstantReader method) =>
-      method.peek('useBrackets')?.boolValue;
 
   /// If set, include keys with `null` values in encoded query parameters for this method.
   static bool? getIncludeNullQueryVars(ConstantReader method) =>

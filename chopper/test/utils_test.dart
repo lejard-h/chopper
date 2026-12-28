@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use_from_same_package
-
 import 'package:chopper/src/request.dart';
 import 'package:chopper/src/utils.dart';
 import 'package:qs_dart/qs_dart.dart' show ListFormat;
@@ -163,7 +161,7 @@ void main() {
     }.forEach((map, query) {
       test(
         '$map -> $query',
-        () => expect(mapToQuery(map), query, reason: 'legacy default'),
+        () => expect(mapToQuery(map), query, reason: 'default'),
       );
 
       test(
@@ -217,7 +215,7 @@ void main() {
         () => expect(
           mapToQuery(map, includeNullQueryVars: true),
           query,
-          reason: 'legacy default',
+          reason: 'default',
         ),
       );
 
@@ -276,15 +274,6 @@ void main() {
     }.forEach((map, query) {
       test(
         '$map -> $query',
-        () => expect(
-          mapToQuery(map, useBrackets: true),
-          query,
-          reason: 'legacy brackets',
-        ),
-      );
-
-      test(
-        '$map -> $query',
         () => expect(mapToQuery(map, listFormat: ListFormat.brackets), query),
       );
     });
@@ -329,15 +318,6 @@ void main() {
         'xyz': null,
       }: 'foo%5B%5D=bar&foo%5B%5D=baz&foo%5B%5D=etc&bar=baz&etc=&xyz=',
     }.forEach((map, query) {
-      test(
-        '$map -> $query',
-        () => expect(
-          mapToQuery(map, useBrackets: true, includeNullQueryVars: true),
-          query,
-          reason: 'legacy brackets',
-        ),
-      );
-
       test(
         '$map -> $query',
         () => expect(
@@ -639,7 +619,7 @@ void main() {
     }.forEach((map, query) {
       test(
         '$map -> $query',
-        () => expect(mapToQuery(map), query, reason: 'legacy default'),
+        () => expect(mapToQuery(map), query, reason: 'default'),
       );
 
       test(
@@ -724,7 +704,7 @@ void main() {
         () => expect(
           mapToQuery(map, includeNullQueryVars: true),
           query,
-          reason: 'legacy default',
+          reason: 'default',
         ),
       );
 
@@ -814,15 +794,6 @@ void main() {
     }.forEach((map, query) {
       test(
         '$map -> $query',
-        () => expect(
-          mapToQuery(map, useBrackets: true),
-          query,
-          reason: 'legacy brackets',
-        ),
-      );
-
-      test(
-        '$map -> $query',
         () => expect(mapToQuery(map, listFormat: ListFormat.brackets), query),
       );
     });
@@ -898,15 +869,6 @@ void main() {
         },
       }: 'filters%5B%24or%5D%5B%5D%5Bdate%5D%5B%24eq%5D=2020-01-01&filters%5B%24or%5D%5B%5D%5Bdate%5D%5B%24eq%5D=2020-01-02&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=John%20doe',
     }.forEach((map, query) {
-      test(
-        '$map -> $query',
-        () => expect(
-          mapToQuery(map, useBrackets: true, includeNullQueryVars: true),
-          query,
-          reason: 'legacy brackets',
-        ),
-      );
-
       test(
         '$map -> $query',
         () => expect(
@@ -1272,7 +1234,7 @@ void main() {
       }.forEach((map, query) {
         test(
           '$map -> $query',
-          () => expect(mapToQuery(map), query, reason: 'legacy default'),
+          () => expect(mapToQuery(map), query, reason: 'default'),
         );
 
         test(
@@ -1307,15 +1269,6 @@ void main() {
           },
         }: 'filters%5Bid%5D%5B%24in%5D%5B%5D=3&filters%5Bid%5D%5B%24in%5D%5B%5D=6&filters%5Bid%5D%5B%24in%5D%5B%5D=8',
       }.forEach((map, query) {
-        test(
-          '$map -> $query',
-          () => expect(
-            mapToQuery(map, useBrackets: true),
-            query,
-            reason: 'legacy brackets',
-          ),
-        );
-
         test(
           '$map -> $query',
           () => expect(mapToQuery(map, listFormat: ListFormat.brackets), query),
@@ -1387,15 +1340,6 @@ void main() {
     }.forEach((map, query) {
       test(
         '$map -> $query',
-        () => expect(
-          mapToQuery(map, useBrackets: true),
-          query,
-          reason: 'legacy brackets',
-        ),
-      );
-
-      test(
-        '$map -> $query',
         () => expect(mapToQuery(map, listFormat: ListFormat.brackets), query),
       );
     });
@@ -1434,7 +1378,7 @@ void main() {
           () => expect(
             mapToQuery(map, includeNullQueryVars: true),
             query,
-            reason: 'legacy default',
+            reason: 'default',
           ),
         );
 
@@ -1481,15 +1425,6 @@ void main() {
           },
         }: 'filters%5Bid%5D%5B%24in%5D%5B%5D=3&filters%5Bid%5D%5B%24in%5D%5B%5D=&filters%5Bid%5D%5B%24in%5D%5B%5D=8',
       }.forEach((map, query) {
-        test(
-          '$map -> $query',
-          () => expect(
-            mapToQuery(map, useBrackets: true, includeNullQueryVars: true),
-            query,
-            reason: 'legacy brackets',
-          ),
-        );
-
         test(
           '$map -> $query',
           () => expect(
