@@ -60,6 +60,25 @@ void main() {
         isNot(equals(request.copyWith(headers: {'bar': 'bazzz'}))),
       ),
     );
+
+    test('listFormat drives the URL, copyWith and equality', () {
+      final Request brackets = Request(
+        'GET',
+        Uri.parse('/foo'),
+        Uri.parse('https://example.com'),
+        parameters: {
+          'ids': [1, 2],
+        },
+        listFormat: ListFormat.brackets,
+      );
+      final Request indices = brackets.copyWith(listFormat: ListFormat.indices);
+
+      expect(brackets.url.query, 'ids%5B%5D=1&ids%5B%5D=2');
+      expect(brackets.copyWith(), equals(brackets));
+      expect(brackets.copyWith().url, brackets.url);
+      expect(indices.url.query, 'ids%5B0%5D=1&ids%5B1%5D=2');
+      expect(indices, isNot(equals(brackets)));
+    });
   });
 
   group('Response', () {
