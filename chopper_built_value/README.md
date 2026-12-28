@@ -9,9 +9,15 @@ Version 3.5.0 works with Chopper 8.7.2 through 9.x and `built_collection`
 
 ## Installation
 
+For a new Chopper 9 project, install the dependencies and generators together
+so pub can select a compatible version of `built_collection`.
+
 ```bash
-dart pub add chopper_built_value
+dart pub add chopper:^9.0.0 chopper_built_value:^3.5.0 built_value built_collection \
+  dev:build_runner dev:built_value_generator dev:chopper_generator:^9.0.0
 ```
+
+After defining your models, serializers and services, run `dart run build_runner build`.
 
 ## Usage
 

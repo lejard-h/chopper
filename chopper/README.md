@@ -19,34 +19,30 @@ services. See the [Chopper 9 migration guide](https://github.com/lejard-h/choppe
 For a Dart package, run:
 
 ```bash
-dart pub add chopper
-dart pub add --dev build_runner chopper_generator
+dart pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
 
 For a Flutter app, run:
 
 ```bash
-flutter pub add chopper
-flutter pub add --dev build_runner chopper_generator
+flutter pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
 
-Or update your project's `pubspec.yaml` file manually:
-
-* Add *chopper*'s latest version to your *dependencies*.
-* Add *build_runner*'s latest version to your *dev_dependencies*.
-  * *build_runner* may already be in your *dev_dependencies* depending on your project setup and other dependencies.
-* Add *chopper_generator*'s latest version to your *dev_dependencies*.
+For Chopper 9 on Dart 3.9 or later, you can also edit `pubspec.yaml` directly.
 
 ```yaml
 # pubspec.yaml
 
 dependencies:
-  chopper: ^<latest version>
+  chopper: ^9.0.0
 
 dev_dependencies:
-  build_runner: ^<latest version>
-  chopper_generator: ^<latest version>
+  build_runner: ^2.10.4
+  chopper_generator: ^9.0.0
 ```
+
+After defining your service, run `dart run build_runner build` from the project
+root to generate its `.chopper.dart` file.
 
 Latest versions:
 
