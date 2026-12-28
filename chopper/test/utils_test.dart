@@ -455,40 +455,43 @@ void main() {
     <Map<String, dynamic>, String>{
       {
         'foo': ['bar', 'baz', 'etc'],
-      }: 'foo=bar%2Cbaz%2Cetc',
+      }: 'foo=bar,baz,etc',
       {
         'foo': ['bar', 123, 456.789, 0, -123, -456.789],
-      }: 'foo=bar%2C123%2C456.789%2C0%2C-123%2C-456.789',
+      }: 'foo=bar,123,456.789,0,-123,-456.789',
       {
         'foo': ['', 'baz', 'etc'],
-      }: 'foo=%2Cbaz%2Cetc',
+      }: 'foo=,baz,etc',
       {
         'foo': ['bar', '', 'etc'],
-      }: 'foo=bar%2C%2Cetc',
+      }: 'foo=bar,,etc',
       {
         'foo': ['bar', 'baz', ''],
-      }: 'foo=bar%2Cbaz%2C',
+      }: 'foo=bar,baz,',
       {
         'foo': [null, 'baz', 'etc'],
-      }: 'foo=%2Cbaz%2Cetc',
+      }: 'foo=,baz,etc',
       {
         'foo': ['bar', null, 'etc'],
-      }: 'foo=bar%2C%2Cetc',
+      }: 'foo=bar,,etc',
       {
         'foo': ['bar', 'baz', null],
-      }: 'foo=bar%2Cbaz%2C',
+      }: 'foo=bar,baz,',
       {
         'foo': ['bar', 'baz', ' '],
-      }: 'foo=bar%2Cbaz%2C%20',
+      }: 'foo=bar,baz,%20',
       {
         'foo': ['bar', 'baz', '\t'],
-      }: 'foo=bar%2Cbaz%2C%09',
+      }: 'foo=bar,baz,%09',
+      {
+        'foo': ['a,b', 'c'],
+      }: 'foo=a%2Cb,c',
       {
         'foo': ['bar', 'baz', 'etc'],
         'bar': 'baz',
         'etc': '',
         'xyz': null,
-      }: 'foo=bar%2Cbaz%2Cetc&bar=baz',
+      }: 'foo=bar,baz,etc&bar=baz',
     }.forEach(
       (map, query) => test(
         '$map -> $query',
@@ -501,40 +504,43 @@ void main() {
     <Map<String, dynamic>, String>{
       {
         'foo': ['bar', 'baz', 'etc'],
-      }: 'foo=bar%2Cbaz%2Cetc',
+      }: 'foo=bar,baz,etc',
       {
         'foo': ['bar', 123, 456.789, 0, -123, -456.789],
-      }: 'foo=bar%2C123%2C456.789%2C0%2C-123%2C-456.789',
+      }: 'foo=bar,123,456.789,0,-123,-456.789',
       {
         'foo': ['', 'baz', 'etc'],
-      }: 'foo=%2Cbaz%2Cetc',
+      }: 'foo=,baz,etc',
       {
         'foo': ['bar', '', 'etc'],
-      }: 'foo=bar%2C%2Cetc',
+      }: 'foo=bar,,etc',
       {
         'foo': ['bar', 'baz', ''],
-      }: 'foo=bar%2Cbaz%2C',
+      }: 'foo=bar,baz,',
       {
         'foo': [null, 'baz', 'etc'],
-      }: 'foo=%2Cbaz%2Cetc',
+      }: 'foo=,baz,etc',
       {
         'foo': ['bar', null, 'etc'],
-      }: 'foo=bar%2C%2Cetc',
+      }: 'foo=bar,,etc',
       {
         'foo': ['bar', 'baz', null],
-      }: 'foo=bar%2Cbaz%2C',
+      }: 'foo=bar,baz,',
       {
         'foo': ['bar', 'baz', ' '],
-      }: 'foo=bar%2Cbaz%2C%20',
+      }: 'foo=bar,baz,%20',
       {
         'foo': ['bar', 'baz', '\t'],
-      }: 'foo=bar%2Cbaz%2C%09',
+      }: 'foo=bar,baz,%09',
+      {
+        'foo': ['a,b', 'c'],
+      }: 'foo=a%2Cb,c',
       {
         'foo': ['bar', 'baz', 'etc'],
         'bar': 'baz',
         'etc': '',
         'xyz': null,
-      }: 'foo=bar%2Cbaz%2Cetc&bar=baz&etc=&xyz=',
+      }: 'foo=bar,baz,etc&bar=baz&etc=&xyz=',
     }.forEach(
       (map, query) => test(
         '$map -> $query',
@@ -1110,7 +1116,7 @@ void main() {
           'tab': '\t',
           'list': ['a', 123, false],
         },
-      }: 'foo%5Bbar%5D=baz&foo%5Bint%5D=123&foo%5Bdouble%5D=456.789&foo%5Bzero%5D=0&foo%5BnegInt%5D=-123&foo%5BnegDouble%5D=-456.789&foo%5Bspace%5D=%20&foo%5Btab%5D=%09&foo%5Blist%5D=a%2C123%2Cfalse',
+      }: 'foo%5Bbar%5D=baz&foo%5Bint%5D=123&foo%5Bdouble%5D=456.789&foo%5Bzero%5D=0&foo%5BnegInt%5D=-123&foo%5BnegDouble%5D=-456.789&foo%5Bspace%5D=%20&foo%5Btab%5D=%09&foo%5Blist%5D=a,123,false',
       {
         'foo': {'bar': 'baz'},
         'etc': 'xyz',
@@ -1129,7 +1135,7 @@ void main() {
             },
           },
         },
-      }: 'foo%5Bbar%5D=baz&foo%5Bzap%5D=abc&foo%5Betc%5D%5Babc%5D=def&foo%5Betc%5D%5Bghi%5D=jkl&foo%5Betc%5D%5Bmno%5D%5Bopq%5D=rst&foo%5Betc%5D%5Bmno%5D%5Buvw%5D=xyz&foo%5Betc%5D%5Bmno%5D%5Baab%5D=bbc%2Cccd%2Ceef',
+      }: 'foo%5Bbar%5D=baz&foo%5Bzap%5D=abc&foo%5Betc%5D%5Babc%5D=def&foo%5Betc%5D%5Bghi%5D=jkl&foo%5Betc%5D%5Bmno%5D%5Bopq%5D=rst&foo%5Betc%5D%5Bmno%5D%5Buvw%5D=xyz&foo%5Betc%5D%5Bmno%5D%5Baab%5D=bbc,ccd,eef',
       {
         'filters': {
           r'$or': [
@@ -1144,7 +1150,7 @@ void main() {
             'name': {r'$eq': 'John doe'},
           },
         },
-      }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D%2C%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=John%20doe',
+      }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D,%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=John%20doe',
     }.forEach(
       (map, query) => test(
         '$map -> $query',
@@ -1187,7 +1193,7 @@ void main() {
           'tab': '\t',
           'list': ['a', 123, false],
         },
-      }: 'foo%5Bbar%5D=baz&foo%5Bint%5D=123&foo%5Bdouble%5D=456.789&foo%5Bzero%5D=0&foo%5BnegInt%5D=-123&foo%5BnegDouble%5D=-456.789&foo%5BemptyString%5D=&foo%5BnullValue%5D=&foo%5Bspace%5D=%20&foo%5Btab%5D=%09&foo%5Blist%5D=a%2C123%2Cfalse',
+      }: 'foo%5Bbar%5D=baz&foo%5Bint%5D=123&foo%5Bdouble%5D=456.789&foo%5Bzero%5D=0&foo%5BnegInt%5D=-123&foo%5BnegDouble%5D=-456.789&foo%5BemptyString%5D=&foo%5BnullValue%5D=&foo%5Bspace%5D=%20&foo%5Btab%5D=%09&foo%5Blist%5D=a,123,false',
       {
         'foo': {'bar': 'baz'},
         'etc': 'xyz',
@@ -1206,7 +1212,7 @@ void main() {
             },
           },
         },
-      }: 'foo%5Bbar%5D=baz&foo%5Bzap%5D=abc&foo%5Betc%5D%5Babc%5D=def&foo%5Betc%5D%5Bghi%5D=jkl&foo%5Betc%5D%5Bmno%5D%5Bopq%5D=rst&foo%5Betc%5D%5Bmno%5D%5Buvw%5D=xyz&foo%5Betc%5D%5Bmno%5D%5Baab%5D=bbc%2Cccd%2Ceef',
+      }: 'foo%5Bbar%5D=baz&foo%5Bzap%5D=abc&foo%5Betc%5D%5Babc%5D=def&foo%5Betc%5D%5Bghi%5D=jkl&foo%5Betc%5D%5Bmno%5D%5Bopq%5D=rst&foo%5Betc%5D%5Bmno%5D%5Buvw%5D=xyz&foo%5Betc%5D%5Bmno%5D%5Baab%5D=bbc,ccd,eef',
       {
         'filters': {
           r'$or': [
@@ -1221,7 +1227,7 @@ void main() {
             'name': {r'$eq': 'John doe'},
           },
         },
-      }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D%2C%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=John%20doe',
+      }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D,%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=John%20doe',
     }.forEach(
       (map, query) => test(
         '$map -> $query',
@@ -1333,14 +1339,14 @@ void main() {
               'name': {r'$eq': 'Kai doe'},
             },
           },
-        }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D%2C%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=Kai%20doe',
+        }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D,%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=Kai%20doe',
         {
           'filters': {
             'id': {
               r'$in': [3, 6, 8],
             },
           },
-        }: 'filters%5Bid%5D%5B%24in%5D=3%2C6%2C8',
+        }: 'filters%5Bid%5D%5B%24in%5D=3,6,8',
       }.forEach(
         (map, query) => test(
           '$map -> $query',
@@ -1561,14 +1567,14 @@ void main() {
               'name': {r'$eq': 'Kai doe'},
             },
           },
-        }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D%2C%2C%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=Kai%20doe',
+        }: 'filters%5B%24or%5D=%7Bdate%3A%20%7B%24eq%3A%202020-01-01%7D%7D,,%7Bdate%3A%20%7B%24eq%3A%202020-01-02%7D%7D&filters%5Bauthor%5D%5Bname%5D%5B%24eq%5D=Kai%20doe',
         {
           'filters': {
             'id': {
               r'$in': [3, null, 8],
             },
           },
-        }: 'filters%5Bid%5D%5B%24in%5D=3%2C%2C8',
+        }: 'filters%5Bid%5D%5B%24in%5D=3,,8',
       }.forEach(
         (map, query) => test(
           '$map -> $query',
