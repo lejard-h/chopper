@@ -1,0 +1,67 @@
+name: VM tests and coverage
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [chopper, chopper_built_value, chopper_generator]
+    env:
+      PUB_ENVIRONMENT: bot.github
+      HAS_CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache/hosted
+          key: pub-coverage-${{ runner.os }}-${{ matrix.package }}-${{ hashFiles('chopper*/pubspec.yaml') }}
+          restore-keys: |
+            pub-coverage-${{ runner.os }}-${{ matrix.package }}-
+      - run: dart pub global activate coverage '>=1.5.0'
+      - run: dart pub upgrade
+        working-directory: ${{ matrix.package }}
+      - run: dart pub global run coverage:test_with_coverage
+        working-directory: ${{ matrix.package }}
+      - name: Check coverage report
+        id: report
+        working-directory: ${{ matrix.package }}
+        run: |
+          test -f coverage/lcov.info
+          if [[ -s coverage/lcov.info ]]; then
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ matrix.package }}" == chopper_generator ]]; then
+            # build_runner executes the generator in a separate process.
+            echo "No in-process generator coverage to upload."
+          else
+            echo "::error::Empty coverage report"
+            exit 1
+          fi
+      - name: Upload coverage to Codecov
+        if: >-
+          steps.report.outputs.upload == 'true' &&
+          env.HAS_CODECOV_TOKEN == 'true' &&
+          (github.event_name == 'push' ||
+           (github.event.pull_request.head.repo.full_name == github.repository &&
+            github.event.pull_request.user.login != 'dependabot[bot]'))
+        uses: codecov/codecov-action@v7
+        with:
+          files: ${{ matrix.package }}/coverage/lcov.info
+          disable_search: true
+          fail_ci_if_error: true
+          name: ${{ matrix.package }}
+          token: ${{ secrets.CODECOV_TOKEN }}

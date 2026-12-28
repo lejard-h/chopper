@@ -10,12 +10,7 @@ github:
       branches:
         - master
         - develop
-  env:
-    CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
 merge_stages:
   - analyze_and_format
   - unit_test
-
-coverage_service:
-  - codecov
