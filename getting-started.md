@@ -23,21 +23,28 @@ flutter pub add chopper
 flutter pub add --dev build_runner chopper_generator
 ```
 
-Or add them manually to your `pubspec.yaml`, using the latest versions from
-pub.dev:
+For Chopper 9 on Dart 3.9 or later, you can also edit `pubspec.yaml` directly.
 
 ```yaml
 # pubspec.yaml
 
 dependencies:
-  chopper: ^<latest version>
+  chopper: ^9.0.0
 
 dev_dependencies:
-  build_runner: ^<latest version>
-  chopper_generator: ^<latest version>
+  build_runner: ^2.10.4
+  chopper_generator: ^9.0.0
 ```
 
 Run `dart pub get` or `flutter pub get` to start using Chopper in your project.
+
+## Upgrading from Chopper 8
+
+1. Upgrade both `chopper` and `chopper_generator` to `^9.0.0`. If you use the Built Value converter, upgrade `chopper_built_value` to `^3.5.0`.
+2. Replace `@Get()`, `@Post()`, `@Put()`, `@Delete()`, `@Patch()`, `@Head()` and `@Options()` with `@GET()`, `@POST()`, `@PUT()`, `@DELETE()`, `@PATCH()`, `@HEAD()` and `@OPTIONS()`. Lowercase shorthands such as `@get` and constants such as `HttpMethod.Get` still work.
+3. In annotations, `Request` and `copyWith`, replace `useBrackets: true` with `listFormat: ListFormat.brackets`. For `false`, use `ListFormat.repeat` or omit the option on a new request. If you specified both options, keep the existing `listFormat`.
+4. Run `dart pub get` and `dart run build_runner build` to regenerate all `.chopper.dart` files.
+5. Check [comma-separated query parameters](requests.md#comma-separated-lists-in-chopper-9) if your server, URL signatures or tests depend on the exact query string.
 
 ## Define your API
 

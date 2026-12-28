@@ -4,6 +4,10 @@
 
 This package provides the code generator for the [Chopper](https://github.com/lejard-h/chopper) package.
 
+Upgrading from Chopper 8? Update the runtime and generator together, migrate
+deprecated annotations and check comma-separated queries before regenerating
+services. See the [Chopper 9 migration guide](https://github.com/lejard-h/chopper/blob/master/getting-started.md#upgrading-from-chopper-8).
+
 ## Installation
 
 Add this package as a development dependency alongside `build_runner`:

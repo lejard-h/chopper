@@ -1,5 +1,12 @@
 # Changelog
 
+## 9.0.0
+
+- **Breaking** — `ListFormat.comma` now sends `tag=dart,http` instead of `tag=dart%2Chttp` with `qs_dart` 3.0.0 ([#739](https://github.com/lejard-h/chopper/pull/739)). A comma inside an item stays encoded as `%2C`. The default remains `ListFormat.repeat`.
+- **Breaking** — replace `useBrackets: true` with `listFormat: ListFormat.brackets` in annotations and requests. For `false`, use `ListFormat.repeat` or omit the option. If both options were set, keep the existing `listFormat`.
+- **Breaking** — replace `@Get`, `@Post`, `@Put`, `@Delete`, `@Patch`, `@Head` and `@Options` with their uppercase equivalents ([#741](https://github.com/lejard-h/chopper/pull/741)). Shorthands such as `@get` still work.
+- Upgrade `chopper_generator` to 9.0.0 and regenerate services with `dart run build_runner build`. See the [migration guide](https://github.com/lejard-h/chopper/blob/master/getting-started.md#upgrading-from-chopper-8).
+
 ## 8.7.2
 
 - Bump `qs_dart` to `^2.0.1`.

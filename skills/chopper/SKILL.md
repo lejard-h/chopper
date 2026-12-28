@@ -25,6 +25,10 @@ Do not over-ask when the intent is clear. State assumptions and give concrete sn
 - Read [generator.md](references/generator.md) for `chopper_generator`, `build_runner`, generated files, and generation troubleshooting.
 - Read [built-value.md](references/built-value.md) for `chopper_built_value`, serializer setup, built_value enum query parameters, and error conversion.
 
+## Upgrading to Chopper 9
+
+Upgrade `chopper` and `chopper_generator` together. Replace title-case verbs such as `@Get()` with `@GET()`, migrate `useBrackets` to `listFormat`, and regenerate services. Check the raw query string when an endpoint uses `ListFormat.comma`.
+
 ## Installation
 
 For a Dart package or CLI:

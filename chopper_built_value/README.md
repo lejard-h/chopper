@@ -4,6 +4,9 @@
 
 A `built_value` based converter for [Chopper](https://github.com/lejard-h/chopper).
 
+Version 3.5.0 works with Chopper 8.7.2 through 9.x and `built_collection`
+5.1.1 through 6.x. Let pub choose a version compatible with your serializer generator.
+
 ## Installation
 
 ```bash

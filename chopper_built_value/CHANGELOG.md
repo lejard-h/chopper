@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.0
+
+- Support Chopper 9 while retaining support for Chopper 8.7.2 and later 8.x releases ([#742](https://github.com/lejard-h/chopper/pull/742)).
+- Accept `built_collection` 5.1.1 through 6.x. Projects using `built_value_generator` may still resolve 5.x.
+
 ## 3.4.1
 
 - Bump `chopper` dependency to `^8.7.2`.

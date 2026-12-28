@@ -200,6 +200,25 @@ a `ParameterConverter` on the `ChopperClient`, or use a client converter that
 also implements `ParameterConverter`. Parameter conversion currently applies to
 query values only; query keys are left unchanged.
 
+### Comma-separated lists in Chopper 9
+
+`ListFormat.comma` now encodes each item separately and sends a literal comma
+between items. A comma inside an item stays encoded as `%2C`.
+
+```dart
+@GET(path: '/search', listFormat: ListFormat.comma)
+Future<Response> search(@Query('tag') List<String> tags);
+```
+
+| Input | Chopper 8 | Chopper 9 |
+| --- | --- | --- |
+| `['dart', 'http']` | `tag=dart%2Chttp` | `tag=dart,http` |
+| `['a,b', 'c']` | `tag=a%2Cb%2Cc` | `tag=a%2Cb,c` |
+
+If your server must distinguish embedded commas from separators, split the raw
+value on commas before percent-decoding each item. Check URL signatures, cache
+keys and tests that compare raw URLs. The default repeated-key format is unchanged.
+
 ## Request body
 
 Use the `@Body` annotation on a request method parameter to specify data that will be sent as the request's body.
