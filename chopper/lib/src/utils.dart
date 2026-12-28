@@ -60,11 +60,10 @@ final chopperLogger = Logger('Chopper');
 String mapToQuery(
   Map<String, dynamic> map, {
   ListFormat? listFormat,
-  @Deprecated('Use listFormat instead') bool? useBrackets,
   DateFormat? dateSerializer,
   bool? includeNullQueryVars,
 }) {
-  listFormat ??= useBrackets == true ? ListFormat.brackets : ListFormat.repeat;
+  listFormat ??= ListFormat.repeat;
 
   return encode(
     map,

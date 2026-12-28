@@ -1,0 +1,45 @@
+name: Publish one package
+
+on:
+  workflow_call:
+    inputs:
+      package:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+    secrets:
+      CREDENTIAL_JSON:
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    env:
+      PUB_ENVIRONMENT: bot.github
+      PACKAGE: ${{ inputs.package }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Publish and wait for pub.dev
+        env:
+          CREDENTIAL_JSON: ${{ secrets.CREDENTIAL_JSON }}
+        run: bash tool/release/publish.sh "$PACKAGE" "$VERSION"
+      - name: Extract release notes
+        run: bash tool/release/notes.sh "$PACKAGE" "$VERSION" > "$RUNNER_TEMP/CHANGELOG.md"
+      - uses: softprops/action-gh-release@v3
+        with:
+          name: ${{ inputs.package }}-v${{ inputs.version }}
+          tag_name: ${{ inputs.package }}-v${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          body_path: ${{ runner.temp }}/CHANGELOG.md

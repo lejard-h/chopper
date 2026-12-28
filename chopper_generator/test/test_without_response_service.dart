@@ -155,11 +155,6 @@ abstract class HttpTestService extends ChopperService {
   @GET(path: '/list_query_param')
   Future<String> getUsingListQueryParam(@Query('value') List<String> value);
 
-  @GET(path: '/list_query_param_with_brackets_legacy', useBrackets: true)
-  Future<String> getUsingListQueryParamWithBracketsLegacy(
-    @Query('value') List<String> value,
-  );
-
   @GET(path: '/list_query_param_with_brackets', listFormat: ListFormat.brackets)
   Future<String> getUsingListQueryParamWithBrackets(
     @Query('value') List<String> value,
@@ -190,11 +185,6 @@ abstract class HttpTestService extends ChopperService {
     includeNullQueryVars: true,
   )
   Future<String> getUsingMapQueryParamIncludeNullQueryVars(
-    @Query('value') Map<String, dynamic> value,
-  );
-
-  @GET(path: '/map_query_param_with_brackets_legacy', useBrackets: true)
-  Future<String> getUsingMapQueryParamWithBracketsLegacy(
     @Query('value') Map<String, dynamic> value,
   );
 

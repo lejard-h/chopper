@@ -195,16 +195,6 @@ sealed class Method {
   /// - [ListFormat.comma] `hxxp://path/to/script?foo=123,456,789`
   final ListFormat? listFormat;
 
-  /// Use brackets `[ ]` to when encoding
-  ///
-  /// - lists
-  /// `hxxp://path/to/script?foo[]=123&foo[]=456&foo[]=789`
-  ///
-  /// - maps
-  /// `hxxp://path/to/script?user[name]=john&user[surname]=doe&user[age]=21`
-  @Deprecated('Use listFormat instead')
-  final bool? useBrackets;
-
   /// Date format to use when encoding dates
   ///
   ///  - [DateFormat.iso8601] `hxxp://path/to/script?dt=2023-10-01T12:00:00.000`
@@ -256,7 +246,6 @@ sealed class Method {
     this.path = '',
     this.headers = const {},
     this.listFormat,
-    @Deprecated('Use listFormat instead') this.useBrackets,
     this.dateFormat,
     this.includeNullQueryVars,
     this.timeout,
@@ -275,7 +264,6 @@ final class GET extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -283,26 +271,6 @@ final class GET extends Method {
     // coverage:ignore-start
     : super(HttpMethod.Get);
   // coverage:ignore-end
-}
-
-/// {@template Get}
-/// Defines a method as an HTTP GET request.
-/// {@endtemplate}
-@immutable
-@Target({TargetKind.method})
-@Deprecated('Use GET instead')
-final class Get extends GET {
-  /// {@macro Get}
-  const Get({
-    super.optionalBody = true,
-    super.path,
-    super.headers,
-    super.listFormat,
-    super.useBrackets,
-    super.dateFormat,
-    super.includeNullQueryVars,
-    super.timeout,
-  });
 }
 
 /// {@template QUERY}
@@ -325,7 +293,6 @@ final class QUERY extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -349,7 +316,6 @@ final class POST extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -357,28 +323,6 @@ final class POST extends Method {
     // coverage:ignore-start
     : super(HttpMethod.Post);
   // coverage:ignore-end
-}
-
-/// {@template Post}
-/// Defines a method as an HTTP POST request.
-///
-/// Use the [Body] annotation to pass data to send.
-/// {@endtemplate}
-@immutable
-@Target({TargetKind.method})
-@Deprecated('Use POST instead')
-final class Post extends POST {
-  /// {@macro Post}
-  const Post({
-    super.optionalBody,
-    super.path,
-    super.headers,
-    super.listFormat,
-    super.useBrackets,
-    super.dateFormat,
-    super.includeNullQueryVars,
-    super.timeout,
-  });
 }
 
 /// {@template DELETE}
@@ -393,7 +337,6 @@ final class DELETE extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -401,26 +344,6 @@ final class DELETE extends Method {
     // coverage:ignore-start
     : super(HttpMethod.Delete);
   // coverage:ignore-end
-}
-
-/// {@template Delete}
-/// Defines a method as an HTTP DELETE request.
-/// {@endtemplate}
-@immutable
-@Target({TargetKind.method})
-@Deprecated('Use DELETE instead')
-final class Delete extends DELETE {
-  /// {@macro Delete}
-  const Delete({
-    super.optionalBody = true,
-    super.path,
-    super.headers,
-    super.listFormat,
-    super.useBrackets,
-    super.dateFormat,
-    super.includeNullQueryVars,
-    super.timeout,
-  });
 }
 
 /// {@template PUT}
@@ -437,7 +360,6 @@ final class PUT extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -445,28 +367,6 @@ final class PUT extends Method {
     // coverage:ignore-start
     : super(HttpMethod.Put);
   // coverage:ignore-end
-}
-
-/// {@template Put}
-/// Defines a method as an HTTP PUT request.
-///
-/// Use the [Body] annotation to pass data to send.
-/// {@endtemplate}
-@immutable
-@Target({TargetKind.method})
-@Deprecated('Use PUT instead')
-final class Put extends PUT {
-  /// {@macro Put}
-  const Put({
-    super.optionalBody,
-    super.path,
-    super.headers,
-    super.listFormat,
-    super.useBrackets,
-    super.dateFormat,
-    super.includeNullQueryVars,
-    super.timeout,
-  });
 }
 
 /// {@template PATCH}
@@ -482,7 +382,6 @@ final class PATCH extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -490,27 +389,6 @@ final class PATCH extends Method {
     // coverage:ignore-start
     : super(HttpMethod.Patch);
   // coverage:ignore-end
-}
-
-/// {@template Patch}
-/// Defines a method as an HTTP PATCH request.
-/// Use the [Body] annotation to pass data to send.
-/// {@endtemplate}
-@immutable
-@Target({TargetKind.method})
-@Deprecated('Use PATCH instead')
-final class Patch extends PATCH {
-  /// {@macro Patch}
-  const Patch({
-    super.optionalBody,
-    super.path,
-    super.headers,
-    super.listFormat,
-    super.useBrackets,
-    super.dateFormat,
-    super.includeNullQueryVars,
-    super.timeout,
-  });
 }
 
 /// {@template HEAD}
@@ -525,7 +403,6 @@ final class HEAD extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -533,26 +410,6 @@ final class HEAD extends Method {
     // coverage:ignore-start
     : super(HttpMethod.Head);
   // coverage:ignore-end
-}
-
-/// {@template Head}
-/// Defines a method as an HTTP HEAD request.
-/// {@endtemplate}
-@immutable
-@Target({TargetKind.method})
-@Deprecated('Use HEAD instead')
-final class Head extends HEAD {
-  /// {@macro Head}
-  const Head({
-    super.optionalBody = true,
-    super.path,
-    super.headers,
-    super.listFormat,
-    super.useBrackets,
-    super.dateFormat,
-    super.includeNullQueryVars,
-    super.timeout,
-  });
 }
 
 /// {@template OPTIONS}
@@ -567,7 +424,6 @@ final class OPTIONS extends Method {
     super.path,
     super.headers,
     super.listFormat,
-    super.useBrackets,
     super.dateFormat,
     super.includeNullQueryVars,
     super.timeout,
@@ -575,26 +431,6 @@ final class OPTIONS extends Method {
     // coverage:ignore-start
     : super(HttpMethod.Options);
   // coverage:ignore-end
-}
-
-/// {@template Options}
-/// Defines a method as an HTTP OPTIONS request.
-/// {@endtemplate}
-@immutable
-@Target({TargetKind.method})
-@Deprecated('Use OPTIONS instead')
-final class Options extends OPTIONS {
-  /// {@macro Options}
-  const Options({
-    super.optionalBody = true,
-    super.path,
-    super.headers,
-    super.listFormat,
-    super.useBrackets,
-    super.dateFormat,
-    super.includeNullQueryVars,
-    super.timeout,
-  });
 }
 
 /// A function that should convert the body of a [Request] to the HTTP representation.

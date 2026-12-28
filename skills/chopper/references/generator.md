@@ -18,6 +18,10 @@ flutter pub add chopper
 flutter pub add --dev build_runner chopper_generator
 ```
 
+## Migrating generated services
+
+Use `chopper: ^9.0.0` with `chopper_generator: ^9.0.0`. Replace the old `Get`, `Post`, `Put`, `Delete`, `Patch`, `Head` and `Options` annotations with uppercase verbs. Shorthands such as `@get` remain valid. If a generated request still passes `useBrackets`, update the service declaration and rerun the build. Leave generated files to the builder.
+
 ## Required Source Shape
 
 Generated services need all of these:

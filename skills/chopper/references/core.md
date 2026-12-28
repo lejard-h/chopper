@@ -147,6 +147,12 @@ Pass it with `ChopperClient(parameterConverter: ApiParameterConverter())`. If no
 
 Parameter conversion currently applies to query parameter values only, not keys. Nested map/list query values keep their shape; Chopper converts each leaf value before encoding.
 
+## List encoding in Chopper 9
+
+Replace `useBrackets: true` with `listFormat: ListFormat.brackets`. For `false`, use `ListFormat.repeat` or omit the option on a new request. Preserve any explicit `listFormat` when removing `useBrackets`.
+
+With `ListFormat.comma`, `['a,b', 'c']` produces `tag=a%2Cb,c`. Chopper 8 sent `tag=a%2Cb%2Cc`. Check the server's parsing and any raw URL signatures. The default format still repeats keys.
+
 ## Request Feature Patterns
 
 Use `@QueryMap()` for structured query filters. Configure list and date encoding on the request annotation when the API expects a specific wire format. Use `@AbortTrigger()` for caller-driven cancellation.

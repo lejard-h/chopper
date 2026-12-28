@@ -4,6 +4,8 @@ Use this reference when users want Chopper integration with `built_value`.
 
 ## Dependencies
 
+Use `chopper_built_value: ^3.5.0` with Chopper 9. It also supports Chopper 8.7.2 through 8.x. The converter accepts `built_collection` 5.1.1 through 6.x, but `built_value_generator` may require 5.x. Let pub resolve compatible versions.
+
 For Dart:
 
 ```bash
