@@ -1,0 +1,32 @@
+name: Built Value consumer compatibility
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+    paths:
+      - 'chopper/**'
+      - 'chopper_built_value/**'
+      - '.github/workflows/built_value_compatibility.yml'
+      - 'tool/test_built_value_consumer.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chopper: ['8.7.2', checkout]
+        built_collection: ['5.1.1', '6.0.0']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: bash tool/test_built_value_consumer.sh "${{ matrix.chopper }}" "${{ matrix.built_collection }}"
