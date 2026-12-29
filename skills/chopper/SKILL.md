@@ -34,15 +34,13 @@ Upgrade `chopper` and `chopper_generator` together. Replace title-case verbs suc
 For a Dart package or CLI:
 
 ```bash
-dart pub add chopper
-dart pub add --dev build_runner chopper_generator
+dart pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
 
 For Flutter:
 
 ```bash
-flutter pub add chopper
-flutter pub add --dev build_runner chopper_generator
+flutter pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
 
 Use the public import:
@@ -54,7 +52,7 @@ import 'package:chopper/chopper.dart';
 Generate services after adding or changing `@ChopperApi` declarations:
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 Use `flutter pub run build_runner ...` only when the user's project explicitly requires old Flutter tooling. Prefer the current `dart run build_runner ...` form in new snippets.
@@ -115,7 +113,7 @@ Check these before proposing unusual fixes:
 
 - Missing or wrong `part` directive: it must match the current Dart file name.
 - Missing `chopper_generator` or `build_runner` dev dependency.
-- Stale generated files: rerun `dart run build_runner build --delete-conflicting-outputs`.
+- Stale generated files: rerun `dart run build_runner build`.
 - Service is not abstract, does not extend `ChopperService`, or lacks `@ChopperApi`.
 - Client uses a string `baseUrl` instead of `Uri.parse(...)`.
 - Typed model responses are requested without a converter that maps JSON to the model type.

@@ -10,10 +10,10 @@ services. See the [Chopper 9 migration guide](https://github.com/lejard-h/choppe
 
 ## Installation
 
-Add this package as a development dependency alongside `build_runner`:
+Install the Chopper 9 runtime and add the generator and `build_runner` as development dependencies.
 
 ```bash
-dart pub add dev:build_runner dev:chopper_generator
+dart pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
 
 ## Usage
@@ -21,7 +21,7 @@ dart pub add dev:build_runner dev:chopper_generator
 After defining services with `@ChopperApi`, generate the `.chopper.dart` files:
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 For examples please refer to the main [Chopper](https://github.com/lejard-h/chopper) package and/or read the

@@ -30,10 +30,12 @@ create, using the [test](https://pub.dev/packages/test) package for all test cas
 
 ### Running the test suite
 
-To run the test suite, follow these commands:
+Run the runtime and Built Value tests on the Dart VM and in Chrome.
+The generator test runs on the VM because it starts `build_runner` in a subprocess.
 
 ```bash
 git clone https://github.com/lejard-h/chopper.git
+cd chopper
 
 pushd chopper
 dart pub get
@@ -44,7 +46,6 @@ popd
 pushd chopper_generator
 dart pub get
 dart test --platform vm
-dart test --platform chrome
 popd
 
 pushd chopper_built_value
@@ -56,18 +57,26 @@ popd
 
 ### Running the test suite with coverage
 
+From the repository root, use the following Make targets to generate HTML
+coverage reports. They require `lcov` and `genhtml`. The generator's subprocess
+test can produce an empty coverage report, so run it as shown above.
+
 ```bash
 pushd chopper
-make show_test_coverage
-popd
-
-pushd chopper_generator
 make show_test_coverage
 popd
 
 pushd chopper_built_value
 make show_test_coverage
 popd
+```
+
+To check the converter against both supported `built_collection` majors,
+run the consumer tests on stable Dart from the repository root.
+
+```bash
+bash tool/test_built_value_consumer.sh checkout 5.1.1
+bash tool/test_built_value_consumer.sh checkout 6.0.0
 ```
 
 ## Submitting changes
@@ -87,27 +96,12 @@ A paragraph describing what changed and its impact."
 
 ## Coding standards
 
-Prioritizing code readability and conciseness is essential. To achieve this, we recommend using `dart format` for code
-formatting. Once your work is deemed complete, it is advisable to run the following command:
+Run the same formatting and analysis checks as CI from the repository root.
 
 ```bash
-pushd chopper
-dart format lib test --output=none --set-exit-if-changed .
-dart analyze lib test --fatal-infos
-popd
-
-pushd chopper_generator
-dart format lib test --output=none --set-exit-if-changed .
-dart analyze lib test --fatal-infos
-popd
-
-pushd chopper_built_value
-dart format lib test --output=none --set-exit-if-changed .
-dart analyze lib test --fatal-infos
-popd
+make -C chopper check_style
+make -C chopper_generator check_style
+make -C chopper_built_value check_style
 ```
-
-This command runs the Dart analyzer to identify any potential issues or inconsistencies in your code. By following these
-guidelines, you can ensure a high-quality codebase.
 
 Thanks!
