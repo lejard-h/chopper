@@ -4,12 +4,16 @@
 
 This package provides the code generator for the [Chopper](https://github.com/lejard-h/chopper) package.
 
+Upgrading from Chopper 8? Update the runtime and generator together, migrate
+deprecated annotations and check comma-separated queries before regenerating
+services. See the [Chopper 9 migration guide](https://github.com/lejard-h/chopper/blob/master/getting-started.md#upgrading-from-chopper-8).
+
 ## Installation
 
-Add this package as a development dependency alongside `build_runner`:
+Install the Chopper 9 runtime and add the generator and `build_runner` as development dependencies.
 
 ```bash
-dart pub add dev:build_runner dev:chopper_generator
+dart pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
 
 ## Usage
@@ -17,7 +21,7 @@ dart pub add dev:build_runner dev:chopper_generator
 After defining services with `@ChopperApi`, generate the `.chopper.dart` files:
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 For examples please refer to the main [Chopper](https://github.com/lejard-h/chopper) package and/or read the

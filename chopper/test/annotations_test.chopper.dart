@@ -9,69 +9,213 @@ part of 'annotations_test.dart';
 
 // coverage:ignore-file
 // ignore_for_file: type=lint
-final class _$DeprecatedAnnotationService extends DeprecatedAnnotationService {
-  _$DeprecatedAnnotationService([ChopperClient? client]) {
+final class _$VerbAnnotationService extends VerbAnnotationService {
+  _$VerbAnnotationService([ChopperClient? client]) {
     if (client == null) return;
     this.client = client;
   }
 
   @override
-  final Type definitionType = DeprecatedAnnotationService;
+  final Type definitionType = VerbAnnotationService;
 
   @override
-  Future<Response<String>> testGet() {
-    final Uri $url = Uri.parse('/test/get');
-    final Request $request = Request('GET', $url, client.baseUrl);
-    return client.send<String, String>($request);
-  }
-
-  @override
-  Future<Response<dynamic>> testPost(dynamic body) {
-    final Uri $url = Uri.parse('/test/post');
-    final $body = body;
-    final Request $request = Request('POST', $url, client.baseUrl, body: $body);
+  Future<Response<dynamic>> testGet(List<int> ids) {
+    final Uri $url = Uri.parse('/verbs/get');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
     return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<dynamic>> testPut(dynamic body) {
-    final Uri $url = Uri.parse('/test/put');
+  Future<Response<dynamic>> testQuery(List<int> ids, String body) {
+    final Uri $url = Uri.parse('/verbs/query');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
     final $body = body;
-    final Request $request = Request('PUT', $url, client.baseUrl, body: $body);
+    final Request $request = Request(
+      'QUERY',
+      $url,
+      client.baseUrl,
+      body: $body,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
     return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<dynamic>> testPatch(dynamic body) {
-    final Uri $url = Uri.parse('/test/patch');
+  Future<Response<dynamic>> testPost(List<int> ids, String body) {
+    final Uri $url = Uri.parse('/verbs/post');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> testPut(List<int> ids, String body) {
+    final Uri $url = Uri.parse('/verbs/put');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> testDelete(List<int> ids) {
+    final Uri $url = Uri.parse('/verbs/delete');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> testPatch(List<int> ids, String body) {
+    final Uri $url = Uri.parse('/verbs/patch');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
     final $body = body;
     final Request $request = Request(
       'PATCH',
       $url,
       client.baseUrl,
       body: $body,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
     );
     return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<dynamic>> testDelete() {
-    final Uri $url = Uri.parse('/test/delete');
-    final Request $request = Request('DELETE', $url, client.baseUrl);
+  Future<Response<dynamic>> testHead(List<int> ids) {
+    final Uri $url = Uri.parse('/verbs/head');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'HEAD',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
     return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<dynamic>> testHead() {
-    final Uri $url = Uri.parse('/test/head');
-    final Request $request = Request('HEAD', $url, client.baseUrl);
+  Future<Response<dynamic>> testOptions(List<int> ids) {
+    final Uri $url = Uri.parse('/verbs/options');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'OPTIONS',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+}
+
+// coverage:ignore-file
+// ignore_for_file: type=lint
+final class _$ListFormatService extends ListFormatService {
+  _$ListFormatService([ChopperClient? client]) {
+    if (client == null) return;
+    this.client = client;
+  }
+
+  @override
+  final Type definitionType = ListFormatService;
+
+  @override
+  Future<Response<dynamic>> testDefault(List<int> ids) {
+    final Uri $url = Uri.parse('/lists/default');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+    );
     return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<dynamic>> testOptions() {
-    final Uri $url = Uri.parse('/test/options');
-    final Request $request = Request('OPTIONS', $url, client.baseUrl);
+  Future<Response<dynamic>> testRepeat(List<int> ids) {
+    final Uri $url = Uri.parse('/lists/repeat');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.repeat,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> testBrackets(List<int> ids) {
+    final Uri $url = Uri.parse('/lists/brackets');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.brackets,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> testIndices(List<int> ids) {
+    final Uri $url = Uri.parse('/lists/indices');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.indices,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> testComma(List<int> ids) {
+    final Uri $url = Uri.parse('/lists/comma');
+    final Map<String, dynamic> $params = <String, dynamic>{'ids': ids};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      listFormat: ListFormat.comma,
+    );
     return client.send<dynamic, dynamic>($request);
   }
 }

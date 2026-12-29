@@ -7,16 +7,18 @@ Use this reference for `chopper_generator`, `build_runner`, and generated-file t
 For Dart:
 
 ```bash
-dart pub add chopper
-dart pub add --dev build_runner chopper_generator
+dart pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
 
 For Flutter:
 
 ```bash
-flutter pub add chopper
-flutter pub add --dev build_runner chopper_generator
+flutter pub add chopper:^9.0.0 dev:build_runner dev:chopper_generator:^9.0.0
 ```
+
+## Migrating generated services
+
+Use `chopper: ^9.0.0` with `chopper_generator: ^9.0.0`. Replace the old `Get`, `Post`, `Put`, `Delete`, `Patch`, `Head` and `Options` annotations with uppercase verbs. Shorthands such as `@get` remain valid. If a generated request still passes `useBrackets`, update the service declaration and rerun the build. Leave generated files to the builder.
 
 ## Required Source Shape
 
@@ -51,13 +53,13 @@ The generated file will be `lib/api/todos_service.chopper.dart`.
 Build once:
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 Watch during development:
 
 ```bash
-dart run build_runner watch --delete-conflicting-outputs
+dart run build_runner watch
 ```
 
 Use `flutter pub run build_runner ...` only for older Flutter setups that cannot run `dart run build_runner ...`.
@@ -69,7 +71,7 @@ For "Target of URI hasn't been generated" or missing generated class:
 - Confirm the `part` file name matches the Dart source file.
 - Confirm `chopper_generator` and `build_runner` are in `dev_dependencies`.
 - Confirm the service is in a package target that `build_runner` sees.
-- Run `dart run build_runner build --delete-conflicting-outputs`.
+- Run `dart run build_runner build`.
 - Restart the analyzer/IDE after generation if stale diagnostics remain.
 
 For build failures:
@@ -83,7 +85,7 @@ For stale or conflicting generated output:
 
 ```bash
 dart run build_runner clean
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 Do not tell users to edit `.chopper.dart` files manually. Fix the annotated source file and regenerate.

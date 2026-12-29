@@ -460,24 +460,6 @@ final class _$HttpTestServiceVariable extends HttpTestServiceVariable {
   }
 
   @override
-  Future<Response<String>> getUsingListQueryParamWithBracketsLegacy(
-    List<String> value,
-  ) {
-    final Uri $url = Uri.parse(
-      '${service}/list_query_param_with_brackets_legacy',
-    );
-    final Map<String, dynamic> $params = <String, dynamic>{'value': value};
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      parameters: $params,
-      useBrackets: true,
-    );
-    return client.send<String, String>($request);
-  }
-
-  @override
   Future<Response<String>> getUsingListQueryParamWithBrackets(
     List<String> value,
   ) {
@@ -566,24 +548,6 @@ final class _$HttpTestServiceVariable extends HttpTestServiceVariable {
       client.baseUrl,
       parameters: $params,
       includeNullQueryVars: true,
-    );
-    return client.send<String, String>($request);
-  }
-
-  @override
-  Future<Response<String>> getUsingMapQueryParamWithBracketsLegacy(
-    Map<String, dynamic> value,
-  ) {
-    final Uri $url = Uri.parse(
-      '${service}/map_query_param_with_brackets_legacy',
-    );
-    final Map<String, dynamic> $params = <String, dynamic>{'value': value};
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      parameters: $params,
-      useBrackets: true,
     );
     return client.send<String, String>($request);
   }

@@ -2,18 +2,8 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-|---------|--------------------|
-| 8.x.x   | :white_check_mark: |
-| 7.x.x   | :x:                |
-| 6.x.x   | :x:                |
-| 5.x.x   | :x:                |
-| 4.x.x   | :x:                |
-| 3.x.x   | :x:                |
-| 2.x.x   | :x:                |
-| 1.x.x   | :x:                |
-| 0.x.x   | :x:                |
-
+Only Chopper 9.x receives security fixes. If you use Chopper 8.x or earlier,
+follow the [Chopper 9 migration guide](getting-started.md#upgrading-from-chopper-8).
 
 ## Reporting a Vulnerability
 

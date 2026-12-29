@@ -1,33 +1,67 @@
-// ignore_for_file: deprecated_member_use_from_same_package
 import 'dart:async';
 
 import 'package:chopper/chopper.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
 part 'annotations_test.chopper.dart';
 
-@ChopperApi(baseUrl: '/test')
-abstract class DeprecatedAnnotationService extends ChopperService {
-  @Get(path: '/get')
-  Future<Response<String>> testGet();
+@ChopperApi(baseUrl: '/verbs')
+abstract class VerbAnnotationService extends ChopperService {
+  @GET(path: '/get', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testGet(@Query('ids') List<int> ids);
 
-  @Post(path: '/post')
-  Future<Response<dynamic>> testPost(@Body() dynamic body);
+  @QUERY(path: '/query', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testQuery(
+    @Query('ids') List<int> ids,
+    @Body() String body,
+  );
 
-  @Put(path: '/put')
-  Future<Response<dynamic>> testPut(@Body() dynamic body);
+  @POST(path: '/post', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testPost(
+    @Query('ids') List<int> ids,
+    @Body() String body,
+  );
 
-  @Patch(path: '/patch')
-  Future<Response<dynamic>> testPatch(@Body() dynamic body);
+  @PUT(path: '/put', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testPut(
+    @Query('ids') List<int> ids,
+    @Body() String body,
+  );
 
-  @Delete(path: '/delete')
-  Future<Response<dynamic>> testDelete();
+  @DELETE(path: '/delete', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testDelete(@Query('ids') List<int> ids);
 
-  @Head(path: '/head')
-  Future<Response<dynamic>> testHead();
+  @PATCH(path: '/patch', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testPatch(
+    @Query('ids') List<int> ids,
+    @Body() String body,
+  );
 
-  @Options(path: '/options')
-  Future<Response<dynamic>> testOptions();
+  @HEAD(path: '/head', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testHead(@Query('ids') List<int> ids);
+
+  @OPTIONS(path: '/options', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testOptions(@Query('ids') List<int> ids);
+}
+
+@ChopperApi(baseUrl: '/lists')
+abstract class ListFormatService extends ChopperService {
+  @GET(path: '/default')
+  Future<Response<dynamic>> testDefault(@Query('ids') List<int> ids);
+
+  @GET(path: '/repeat', listFormat: ListFormat.repeat)
+  Future<Response<dynamic>> testRepeat(@Query('ids') List<int> ids);
+
+  @GET(path: '/brackets', listFormat: ListFormat.brackets)
+  Future<Response<dynamic>> testBrackets(@Query('ids') List<int> ids);
+
+  @GET(path: '/indices', listFormat: ListFormat.indices)
+  Future<Response<dynamic>> testIndices(@Query('ids') List<int> ids);
+
+  @GET(path: '/comma', listFormat: ListFormat.comma)
+  Future<Response<dynamic>> testComma(@Query('ids') List<int> ids);
 }
 
 @ChopperApi(baseUrl: '/shorthand')
@@ -56,62 +90,69 @@ abstract class ShorthandAnnotationService extends ChopperService {
   @options
   Future<Response<dynamic>> testOptionsShorthand();
 
-  @Get(path: '/{id}')
+  @GET(path: '/{id}')
   Future<Response<dynamic>> testPathShorthand(@path String id);
 
-  @Get(path: '/query')
+  @GET(path: '/query')
   Future<Response<dynamic>> testQueryShorthand(@query String name);
 
-  @Get(path: '/queryMap')
+  @GET(path: '/queryMap')
   Future<Response<dynamic>> testQueryMapShorthand(
     @queryMap Map<String, dynamic> map,
   );
 
-  @Get(path: '/header')
+  @GET(path: '/header')
   Future<Response<dynamic>> testHeaderShorthand(@header String testHeader);
 
-  @Post(path: '/field')
+  @POST(path: '/field')
   @formUrlEncoded
   Future<Response<dynamic>> testFieldShorthand(@field String data);
 
-  @Post(path: '/fieldMap')
+  @POST(path: '/fieldMap')
   @formUrlEncoded
   Future<Response<dynamic>> testFieldMapShorthand(
     @fieldMap Map<String, dynamic> data,
   );
 
-  @Post(path: '/multipart')
+  @POST(path: '/multipart')
   @multipart
   Future<Response<dynamic>> testPartShorthand(@part String data);
 
-  @Post(path: '/partFile')
+  @POST(path: '/partFile')
   @multipart
   Future<Response<dynamic>> testPartFileShorthand(@partFile List<int> data);
 
-  @Post(path: '/partMap')
+  @POST(path: '/partMap')
   @multipart
   Future<Response<dynamic>> testPartMapShorthand(@partMap List<PartValue> data);
 
-  @Post(path: '/partFileMap')
+  @POST(path: '/partFileMap')
   @multipart
   Future<Response<dynamic>> testPartFileMapShorthand(
     @partFileMap List<PartValueFile> data,
   );
 
-  @Get(path: '/tag')
+  @GET(path: '/tag')
   Future<Response<dynamic>> testTagShorthand(@tag String myTag);
 }
 
 void main() {
   group('Annotation Instantiation Tests', () {
-    test('Deprecated method annotations can be instantiated', () {
-      expect(const Get(), isA<Get>());
-      expect(const Post(), isA<Post>());
-      expect(const Put(), isA<Put>());
-      expect(const Patch(), isA<Patch>());
-      expect(const Delete(), isA<Delete>());
-      expect(const Head(), isA<Head>());
-      expect(const Options(), isA<Options>());
+    test('Verb annotations expose their HTTP method', () {
+      const Map<String, Method> annotations = {
+        HttpMethod.Get: GET(),
+        HttpMethod.Query: QUERY(),
+        HttpMethod.Post: POST(),
+        HttpMethod.Put: PUT(),
+        HttpMethod.Delete: DELETE(),
+        HttpMethod.Patch: PATCH(),
+        HttpMethod.Head: HEAD(),
+        HttpMethod.Options: OPTIONS(),
+      };
+
+      annotations.forEach(
+        (method, annotation) => expect(annotation.method, method),
+      );
     });
 
     test('Shorthand method annotations can be instantiated', () {
@@ -147,27 +188,6 @@ void main() {
       expect(factoryConverter, isA<FactoryConverter>());
     });
 
-    // Test constructor argument passing for deprecated annotations
-    test('Deprecated GET with all arguments', () {
-      const annotation = GET(
-        path: '/all',
-        optionalBody: false,
-        headers: {'X-Test': 'true'},
-        listFormat: ListFormat.comma,
-        // Corrected from .csv
-        useBrackets: true,
-        includeNullQueryVars: true,
-        timeout: Duration(seconds: 10),
-      );
-      expect(annotation.path, '/all');
-      expect(annotation.optionalBody, false);
-      expect(annotation.headers['X-Test'], 'true');
-      expect(annotation.listFormat, ListFormat.comma); // Corrected from .csv
-      expect(annotation.useBrackets, true);
-      expect(annotation.includeNullQueryVars, true);
-      expect(annotation.timeout, const Duration(seconds: 10));
-    });
-
     // Test constructor argument passing for main annotations (GET used as example)
     // This also covers the base Method class constructor
     test('Method (GET) with all arguments', () {
@@ -176,8 +196,6 @@ void main() {
         optionalBody: false,
         headers: {'X-Full-Test': 'yes'},
         listFormat: ListFormat.indices,
-        useBrackets: false,
-        // Deliberately different from deprecated
         includeNullQueryVars: false,
         timeout: Duration(milliseconds: 500),
       );
@@ -185,7 +203,6 @@ void main() {
       expect(annotation.optionalBody, false);
       expect(annotation.headers['X-Full-Test'], 'yes');
       expect(annotation.listFormat, ListFormat.indices);
-      expect(annotation.useBrackets, false);
       expect(annotation.includeNullQueryVars, false);
       expect(annotation.timeout, const Duration(milliseconds: 500));
     });
@@ -196,11 +213,7 @@ void main() {
       expect(annotation.optionalBody, true);
       expect(annotation.headers, const {});
       expect(annotation.listFormat, null);
-      expect(annotation.useBrackets, null); // Changed from false to null
-      expect(
-        annotation.includeNullQueryVars,
-        null,
-      ); // Changed from false to null
+      expect(annotation.includeNullQueryVars, null);
       expect(annotation.timeout, null);
     });
 
@@ -211,7 +224,6 @@ void main() {
       expect(annotation.optionalBody, false);
       expect(annotation.headers, const {});
       expect(annotation.listFormat, null);
-      expect(annotation.useBrackets, null);
       expect(annotation.dateFormat, null);
       expect(annotation.includeNullQueryVars, null);
       expect(annotation.timeout, null);
@@ -223,7 +235,6 @@ void main() {
         optionalBody: true,
         headers: {'content-type': 'application/json'},
         listFormat: ListFormat.indices,
-        useBrackets: false,
         dateFormat: DateFormat.date,
         includeNullQueryVars: true,
         timeout: Duration(seconds: 10),
@@ -233,7 +244,6 @@ void main() {
       expect(annotation.optionalBody, true);
       expect(annotation.headers, const {'content-type': 'application/json'});
       expect(annotation.listFormat, ListFormat.indices);
-      expect(annotation.useBrackets, false);
       expect(annotation.dateFormat, DateFormat.date);
       expect(annotation.includeNullQueryVars, true);
       expect(annotation.timeout, const Duration(seconds: 10));
@@ -293,6 +303,76 @@ void main() {
       ); // Changed to final
       expect(fc.request, reqConv);
       expect(fc.response, resConv);
+    });
+  });
+
+  group('Generated services', () {
+    late http.Request sent;
+    late ChopperClient client;
+
+    setUp(() {
+      client = ChopperClient(
+        baseUrl: Uri.parse('https://example.com'),
+        services: [_$VerbAnnotationService(), _$ListFormatService()],
+        client: MockClient((request) async {
+          sent = request;
+          return http.Response('', 200);
+        }),
+      );
+    });
+
+    tearDown(() => client.dispose());
+
+    <String, Future<void> Function(VerbAnnotationService)>{
+      'GET': (service) => service.testGet([1, 2]),
+      'QUERY': (service) => service.testQuery([1, 2], 'content'),
+      'POST': (service) => service.testPost([1, 2], 'content'),
+      'PUT': (service) => service.testPut([1, 2], 'content'),
+      'DELETE': (service) => service.testDelete([1, 2]),
+      'PATCH': (service) => service.testPatch([1, 2], 'content'),
+      'HEAD': (service) => service.testHead([1, 2]),
+      'OPTIONS': (service) => service.testOptions([1, 2]),
+    }.forEach((method, call) {
+      final bool hasBody = const {
+        'QUERY',
+        'POST',
+        'PUT',
+        'PATCH',
+      }.contains(method);
+
+      test('$method sends its verb, list format and body', () async {
+        await call(client.getService<VerbAnnotationService>());
+
+        expect(sent.method, method);
+        expect(
+          sent.url.toString(),
+          'https://example.com/verbs/${method.toLowerCase()}'
+          '?ids%5B%5D=1&ids%5B%5D=2',
+        );
+        expect(sent.body, hasBody ? 'content' : isEmpty);
+      });
+    });
+
+    <String, (Future<void> Function(ListFormatService), String)>{
+      'default': ((service) => service.testDefault([1, 2]), 'ids=1&ids=2'),
+      'repeat': ((service) => service.testRepeat([1, 2]), 'ids=1&ids=2'),
+      'brackets': (
+        (service) => service.testBrackets([1, 2]),
+        'ids%5B%5D=1&ids%5B%5D=2',
+      ),
+      'indices': (
+        (service) => service.testIndices([1, 2]),
+        'ids%5B0%5D=1&ids%5B1%5D=2',
+      ),
+      'comma': ((service) => service.testComma([1, 2]), 'ids=1,2'),
+    }.forEach((name, expectation) {
+      final (call, query) = expectation;
+
+      test('$name list format encodes list queries', () async {
+        await call(client.getService<ListFormatService>());
+
+        expect(sent.url.toString(), 'https://example.com/lists/$name?$query');
+      });
     });
   });
 }
