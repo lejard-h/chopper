@@ -4,22 +4,24 @@ Use this reference when users want Chopper integration with `built_value`.
 
 ## Dependencies
 
-Use `chopper_built_value: ^3.5.0` with Chopper 9. It also supports Chopper 8.7.2 through 8.x. The converter accepts `built_collection` 5.1.1 through 6.x, but `built_value_generator` may require 5.x. Let pub resolve compatible versions.
+Use `chopper_built_value: ^3.5.0` with Chopper 9. The converter also works with Chopper 8.7.2 through 8.x.
+
+It accepts `built_collection` 5.1.1 through 6.x, but `built_value_generator` may require 5.x. Add the runtime dependencies and generators in one command so pub can choose a compatible version.
+
+If the project already pins `built_collection: ^6.0.0` and the generator requires 5.x, check that the app supports 5.x before widening the constraint to `">=5.1.1 <7.0.0"`.
 
 For Dart:
 
 ```bash
-dart pub add chopper chopper_built_value
-dart pub add built_value built_collection
-dart pub add --dev build_runner built_value_generator chopper_generator
+dart pub add chopper:^9.0.0 chopper_built_value:^3.5.0 built_value built_collection \
+  dev:build_runner dev:built_value_generator dev:chopper_generator:^9.0.0
 ```
 
 For Flutter:
 
 ```bash
-flutter pub add chopper chopper_built_value
-flutter pub add built_value built_collection
-flutter pub add --dev build_runner built_value_generator chopper_generator
+flutter pub add chopper:^9.0.0 chopper_built_value:^3.5.0 built_value built_collection \
+  dev:build_runner dev:built_value_generator dev:chopper_generator:^9.0.0
 ```
 
 ## Converter Setup
@@ -157,4 +159,4 @@ If an error JSON body includes a built_value wire name marker such as `{"$":"Err
 - `Serializer not found for T`: add the model to `@SerializersFor`, expose its static serializer, and regenerate built_value code.
 - JSON shape mismatch: confirm `StandardJsonPlugin` usage matches the API.
 - Query enum uses `faceToFace` instead of `face_to_face`: pass the `BuiltValueConverter` as `converter` or `parameterConverter`.
-- Chopper service generated but built_value code missing: run `dart run build_runner build --delete-conflicting-outputs` after both Chopper and built_value annotations are present.
+- Chopper service generated but built_value code missing: run `dart run build_runner build` after both Chopper and built_value annotations are present.
